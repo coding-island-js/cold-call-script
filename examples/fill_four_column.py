@@ -31,4 +31,4 @@ for k, val in v.items():
 import re
 left = re.findall(r"{{[A-Z_]+}}", html.split("-->", 1)[1])
 assert not left, left
-(here / "sample-script.html").write_text(html, encoding="utf-8")
+(here / "sample-four-column.html").write_text(html, encoding="utf-8")

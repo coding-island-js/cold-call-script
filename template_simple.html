@@ -1,0 +1,101 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>Calls: {{BATCH_NAME}}</title><style>@page{size:Letter portrait;margin:.3in .45in}
+body{font-family:"Segoe UI",Inter,Arial,sans-serif;color:#171717;font-size:11.2pt;line-height:1.18;margin:0}
+.page{page-break-after:always}.page:last-child{page-break-after:auto}
+.eyebrow{font-size:8pt;font-weight:700;letter-spacing:1.5px;color:#8a919c;text-transform:uppercase;margin:0 0 1px}
+h1{font-size:19pt;margin:0}
+.num{font-size:20pt;font-weight:800;color:#fff;background:#171717;border-radius:8px;padding:3px 14px;white-space:nowrap}
+.goal{border:3px solid #2e7d32;border-radius:9px;padding:5px 14px;margin:5px 0 5px}
+.goal-label{font-size:8.5pt;font-weight:700;letter-spacing:.5px;color:#2e7d32;text-transform:uppercase;margin:0 0 2px}
+.goal-row{display:flex;align-items:baseline;gap:7px;margin:0;font-size:11.5pt}
+.goal-row .dot{width:9px;height:9px;min-width:9px;border-radius:50%;display:inline-block;margin-right:1px}
+.dot.best{background:#2e7d32}.dot.next{background:#8a5a00}.dot.least{background:#8a919c}
+.flow{position:relative;margin-top:2px}
+.flow-step{display:flex;gap:10px;position:relative;margin:6px 0}
+.flow-step:not(:last-child)::after{content:"";position:absolute;left:15px;top:32px;bottom:-6px;width:3px;background:#e3e7eb}
+.num-badge{width:31px;height:31px;min-width:31px;border-radius:50%;color:#fff;font-weight:800;font-size:13.5pt;display:flex;align-items:center;justify-content:center;position:relative;z-index:1}
+.flow-content{flex:1;min-width:0;padding-top:1px}
+.step{margin:0 0 2px;font-size:12.5pt;font-weight:800}
+.say{background:#f3f5f7;border-left:5px solid #2e7d32;border-radius:6px;padding:4px 12px;margin:1px 0 3px}
+.say p{margin:0 0 3px}.say p:last-child{margin:0}
+table{border-collapse:collapse;width:100%;font-size:11.2pt}
+td{border-top:1px solid #d5dae0;padding:3px 7px;vertical-align:top}
+td:first-child{font-weight:700;color:#555e69;width:28%}
+.sayl{display:flex;gap:9px;align-items:flex-start;background:#f3f5f7;border-left:5px solid #2e7d32;border-radius:6px;padding:4px 10px;margin:2px 0}
+.tag{flex:0 0 auto;font-size:8pt;font-weight:800;letter-spacing:.8px;color:#fff;background:#2e7d32;border-radius:4px;padding:2px 6px;margin-top:2px}
+.wait{font-size:10pt;font-weight:700;color:#6b737d;margin:1px 0 1px 14px}
+th{text-align:left;font-size:8pt;font-weight:800;letter-spacing:.8px;color:#8a919c;text-transform:uppercase;padding:2px 7px}
+td:last-child{color:#171717}
+.small{font-size:11pt;color:#444c56;margin:0}
+.after-line{margin:1px 0 0}</style></head><body>
+<!-- One .page per person you are calling. Copy the whole .page block for each one. Fill every {{PLACEHOLDER}}.
+     Put the most likely replies at the top of section 3, and keep it to 6-9 rows so the page stays one sheet.
+     Escape & as &amp; in names.
+     CONTEXT_LINE: "I know this is out of the blue." on a true cold call; "You might not remember it." when WHO_I_AM_ONE_LINE names an earlier email or call.
+     Only two kinds of content: SAY/ASK boxes (spoken, in order, with "wait" markers between turns) and
+     "If they say / You say" tables (pick the matching row). The page is a 5-step vertical flow (front desk, reach them, pushback, voicemail, after the call) with a connecting
+     spine down the left edge -- each numbered circle is one phase of the same call, in the order it happens.
+     Step 3's heading is fixed as "If they push back" (plain, gender-neutral) -- do not rename it back to a pronoun. -->
+<div class="page">
+<div style="display:flex;justify-content:space-between;align-items:center;border-bottom:3px solid #171717;padding-bottom:3px">
+<div><p class="eyebrow">Cold call sheet</p><h1>{{COMPANY}}</h1></div><div class="num">{{PHONE_NUMBER}}</div></div>
+<p class="small" style="margin:3px 0"><b>Ask for:</b> {{PROSPECT_FULL_NAME}}, {{PROSPECT_TITLE}} ({{WHERE_THE_NAME_CAME_FROM}}) &nbsp;<b>They do:</b> {{WHAT_THEY_DO}} &nbsp;<b>Best time:</b> {{BEST_TIME}}</p>
+<div class="goal"><p class="goal-label">Before you hang up, get one of these</p>
+<div class="goal-row"><span class="dot best"></span><b>Best:</b> {{BEST_GOAL}}</div>
+<div class="goal-row"><span class="dot next"></span><b>Next best:</b> {{NEXT_BEST_GOAL}}</div>
+<div class="goal-row"><span class="dot least"></span><b>At least:</b> {{AT_LEAST_GOAL}}</div></div>
+
+<div class="flow">
+<div class="flow-step">
+<div class="num-badge" style="background:#1d4f91">1</div>
+<div class="flow-content">
+<div class="step" style="color:#1d4f91">If the front desk answers</div>
+<div class="sayl" style="border-left-color:#1d4f91"><span class="tag" style="background:#1d4f91">SAY</span><span>"Hi, this is {{CALLER_NAME}}. Could you put me through to {{PROSPECT_FULL_NAME}}, please?" Then stop.</span></div>
+<table><tr><th>If they ask</th><th>You say</th></tr>
+<tr><td>"What's it about?"</td><td>"{{PRIOR_CONTACT_ONE_LINE}} Could you put me through?"</td></tr>
+<tr><td>"What company?"</td><td>"{{CALLER_COMPANY_ONE_LINE}}"</td></tr>
+<tr><td>"Are you selling something?"</td><td>"{{HONEST_SELLING_ANSWER}}"</td></tr>
+<tr><td>"{{PROSPECT_FIRST_NAME}}'s not in"</td><td>"No problem. When's a good time to catch {{HIM_HER_THEM}}?"</td></tr></table>
+</div></div>
+
+<div class="flow-step">
+<div class="num-badge" style="background:#2e7d32">2</div>
+<div class="flow-content">
+<div class="step" style="color:#2e7d32">When you reach {{PROSPECT_FIRST_NAME}}</div>
+<div class="sayl"><span class="tag">SAY</span><span>"Hi {{PROSPECT_FIRST_NAME}}, this is {{CALLER_NAME}}. {{WHO_I_AM_ONE_LINE}} {{CONTEXT_LINE}} Can I take 30 seconds to tell you why I called?"</span></div>
+<p class="wait">&darr; Wait for yes</p>
+<div class="sayl"><span class="tag">SAY</span><span>"{{PROOF_LINE}} {{OFFER_LINE}}"</span></div>
+<div class="sayl"><span class="tag">ASK</span><span>"{{ASK_WITH_TWO_TIMES}}"</span></div>
+<p class="wait">&darr; When {{HE_SHE_THEY}} {{PICKS_PICK}} a time</p>
+<div class="sayl"><span class="tag">SAY</span><span>"Great. What's the best email for the invite?"</span></div>
+</div></div>
+
+<div class="flow-step">
+<div class="num-badge" style="background:#8a5a00">3</div>
+<div class="flow-content">
+<div class="step" style="color:#8a5a00">If they push back</div>
+<table><tr><th>If they say</th><th>You say</th></tr>
+<tr><td>"Just send me an email"</td><td>"Happy to, today. Could we also pencil in {{SMALL_ASK}} this week?"</td></tr>
+<tr><td>{{REPLY_1}}</td><td>{{ANSWER_1}}</td></tr>
+<tr><td>{{REPLY_2}}</td><td>{{ANSWER_2}}</td></tr>
+<tr><td>"I never saw your email"</td><td>"No problem, I know inboxes get busy. That's partly why I'm calling."</td></tr>
+<tr><td>"I'm busy"</td><td>"No problem. When's a better time this week?"</td></tr>
+<tr><td>"Not interested"</td><td>"Fair enough. {{ONE_CLARIFYING_QUESTION}}" If still no: "Thanks for your time."</td></tr>
+</table>
+</div></div>
+
+<div class="flow-step">
+<div class="num-badge" style="background:#b5520f">4</div>
+<div class="flow-content">
+<div class="step" style="color:#b5520f">If you get voicemail (one only)</div>
+<div class="sayl" style="border-left-color:#b5520f"><span class="tag" style="background:#b5520f">SAY</span><span>"Hi {{PROSPECT_FIRST_NAME}}, this is {{CALLER_NAME}}. {{SHARED_HISTORY_ONE_LINE}} {{PROOF_LINE_SHORT}} I'd like {{SMALL_ASK}}. {{CALLER_PHONE}}. Again, {{CALLER_PHONE}}. Thanks, {{PROSPECT_FIRST_NAME}}."</span></div>
+</div></div>
+
+<div class="flow-step">
+<div class="num-badge" style="background:#555e69">5</div>
+<div class="flow-content">
+<div class="step" style="color:#555e69">After the call</div>
+<p class="small after-line">Tell your agent one line ("{{COMPANY_SHORT}}, voicemail"). It drafts one follow-up email. Then stop.</p>
+</div></div>
+</div>
+</div>
+</body></html>
