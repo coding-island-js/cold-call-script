@@ -1,0 +1,72 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>Call script: {{PROSPECT_FULL_NAME}}</title><style>
+@page{size:Letter landscape;margin:.3in .35in}
+:root{--ink:#171717;--grey:#555e69;--line:#d5dae0;--grn:#2e7d32;--org:#b5520f;--red:#b42318;--blu:#1d4f91;--pur:#6b3fa0}
+body{font-family:"Segoe UI",Inter,Arial,sans-serif;color:var(--ink);font-size:10.5pt;line-height:1.22;margin:0}
+.top{display:flex;justify-content:space-between;align-items:center;border-bottom:3px solid var(--ink);padding-bottom:4px;margin-bottom:6px}
+.top h1{font-size:18pt;margin:0}.ph{font-size:22pt;font-weight:800;white-space:nowrap}
+.strip{display:flex;justify-content:space-between;gap:12px;font-size:10.5pt;margin-bottom:8px}
+.cols{display:grid;grid-template-columns:1fr 0.7fr 1.55fr 0.85fr;gap:8px}
+.col{border:2px solid var(--line);border-radius:10px;padding:7px 9px}
+.col h2{margin:0 0 6px;font-size:13pt;padding:3px 8px;border-radius:6px;color:#fff}
+.say{background:#f3f5f7;border-radius:6px;padding:5px 7px;margin:2px 0 5px}
+.if{font-weight:700;font-size:10pt;text-transform:uppercase;letter-spacing:.04em;color:var(--grey);margin-top:4px}
+.note{font-size:9.5pt;color:var(--grey);margin:0 0 5px}
+</style></head><body>
+<!-- Fill every {{PLACEHOLDER}}. PRIOR_CONTACT_SHORT and ASSISTANT_PRIOR_CONTACT start with a verb ("replied to our email on Nov 18", "offered to help find a time"), because the page puts the name or "You" in front. Delete a row (the .if line and its .say line) if it does not apply. -->
+<div class="top"><h1>Call script: {{PROSPECT_FULL_NAME}} <span style="font-size:12pt;font-weight:400;color:var(--grey)">({{PROSPECT_PRONUNCIATION}}) &middot; {{PROSPECT_COMPANY}} &middot; {{CALL_DAY_AND_WINDOW}}</span></h1><div class="ph">{{PHONE_NUMBER}}</div></div>
+<div class="strip"><span><b>Menu:</b> {{PHONE_MENU_TIP}}</span><span><b>Say it:</b> {{PRONUNCIATIONS}}</span><span><b>Goal:</b> {{GOAL}}</span></div>
+
+<div class="cols">
+<div class="col"><h2 style="background:var(--blu)">1. Front desk</h2>
+<div class="say">"Hi, this is {{CALLER_NAME}}. Could you put me through to {{PROSPECT_FULL_NAME}}, please?"</div>
+<div class="if">"Who's calling?"</div>
+<div class="say">"{{CALLER_NAME}}, with {{CALLER_COMPANY}}."</div>
+<div class="if">"What's {{CALLER_COMPANY}}?" / "What's this about?"</div>
+<div class="say">"{{ONE_LINE_WHAT_WE_DO}} {{PROSPECT_FIRST_NAME}} {{PRIOR_CONTACT_SHORT}}, and I'm calling to set a time with {{HIM_HER_THEM}}. Could you put me through?"</div>
+<div class="if">They ask "what's it about?" again</div>
+<div class="say">"Just following up on {{PRIOR_CONTACT_VERY_SHORT}}."</div>
+<div class="if">"{{PROSPECT_FIRST_NAME}}'s not available"</div>
+<div class="say">"No problem. Is {{ASSISTANT_NAME}} in? {{ASSISTANT_NAME}} {{ASSISTANT_PRIOR_CONTACT}}."</div>
+<div class="if">No assistant either</div>
+<div class="say">"When's the best time to catch {{PROSPECT_FIRST_NAME}}, or is there a direct line?"</div>
+<div class="if">You reach the wrong person</div>
+<div class="say">"Sorry, wrong extension. Could you transfer me to {{PROSPECT_FULL_NAME}} or {{HIS_HER_THEIR}} assistant?"</div>
+</div>
+
+<div class="col"><h2 style="background:var(--pur)">2. {{ASSISTANT_NAME}}</h2>
+<div class="say">"Hi {{ASSISTANT_NAME}}, it's {{CALLER_NAME}} with {{CALLER_COMPANY}}. You {{ASSISTANT_PRIOR_CONTACT}}. Could we find {{MEETING_LENGTH}} this week? {{TWO_TIMES}} works for us."</div>
+<div class="if">They give a time</div>
+<div class="say">"Great. What's the best email for the invite? We'll send it today."</div>
+<p class="note">Get: day, time, email.</p>
+<div style="border:2px solid var(--red);border-radius:8px;padding:5px 7px;margin-top:10px"><b style="color:var(--red)">Never:</b> {{NEVER_LIST}}</div>
+<p class="note" style="margin-top:8px"><b>Background:</b> {{BACKGROUND_TWO_LINES}}</p>
+<p class="note"><b>After:</b> tell Claude what happened.</p>
+</div>
+
+<div class="col"><h2 style="background:var(--grn)">3. {{PROSPECT_FIRST_NAME}}</h2>
+<div class="say">"Hi {{PROSPECT_FIRST_NAME}}, it's {{CALLER_NAME}} with {{CALLER_COMPANY}}. {{ONE_LINE_WHAT_WE_DO}} {{PRIOR_CONTACT_WITH_SPECIFICS}}. I'm calling to find {{MEETING_LENGTH}} with you this week. Do you have two minutes now?"</div>
+<div class="if">"Yes"</div>
+<div class="say">"{{DISCOVERY_QUESTION_1}}"<br>"{{DISCOVERY_QUESTION_2}}"<br>"{{NEXT_STEP_LINE}} Could we do {{MEETING_LENGTH}} {{TWO_TIMES}}?"</div>
+<div class="if">"Remind me who you are?"</div>
+<div class="say">"Sure. I'm {{CALLER_NAME}}, {{CALLER_ROLE}}. {{ONE_LINE_WHAT_WE_DO}} You {{PRIOR_CONTACT_SHORT}}."</div>
+<div class="if">"Just email me"</div>
+<div class="say">"Happy to, we'll send it today. Could we also pencil in {{TWO_TIMES}}, so it's on the calendar?"</div>
+<div class="if">"I'm busy"</div>
+<div class="say">"No problem. Would {{TWO_TIMES}} work for {{MEETING_LENGTH}}?"</div>
+<div class="if">"How much?"</div>
+<div class="say">"{{PRICE_ANSWER}}"</div>
+<div class="if">"Not interested"</div>
+<div class="say">"Understood. {{ONE_CLARIFYING_QUESTION}}" Then thank {{HIM_HER_THEM}}.</div>
+<p class="note">The first "no" is usually a reflex. Answer it once. If the answer is still no, let it go.</p>
+</div>
+
+<div class="col"><h2 style="background:var(--org)">4. Voicemail <span style="font-weight:400;font-size:10pt">(one only)</span></h2>
+<div class="if">{{PROSPECT_FIRST_NAME}}'s voicemail</div>
+<div class="say">"Hi {{PROSPECT_FIRST_NAME}}, this is {{CALLER_NAME}} with {{CALLER_COMPANY}}. {{ONE_LINE_WHAT_WE_DO}} You {{PRIOR_CONTACT_SHORT}}. I'd like {{MEETING_LENGTH}} with you this week. {{CALLER_PHONE}}. Again, {{CALLER_PHONE}}. Thanks, {{PROSPECT_FIRST_NAME}}."</div>
+<div class="if">{{ASSISTANT_NAME}}'s voicemail</div>
+<div class="say">"Hi {{ASSISTANT_NAME}}, it's {{CALLER_NAME}} with {{CALLER_COMPANY}}, following up about {{MEETING_LENGTH}} with {{PROSPECT_FIRST_NAME}}. {{CALLER_PHONE}}. Thanks."</div>
+<div class="if">Front desk takes a message</div>
+<div class="say">"{{CALLER_NAME}}, {{CALLER_PHONE}}, about {{PRIOR_CONTACT_VERY_SHORT}}."</div>
+</div>
+</div>
+</body></html>

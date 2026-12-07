@@ -1,0 +1,72 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>Call script: Dana Whitfield</title><style>
+@page{size:Letter landscape;margin:.3in .35in}
+:root{--ink:#171717;--grey:#555e69;--line:#d5dae0;--grn:#2e7d32;--org:#b5520f;--red:#b42318;--blu:#1d4f91;--pur:#6b3fa0}
+body{font-family:"Segoe UI",Inter,Arial,sans-serif;color:var(--ink);font-size:10.5pt;line-height:1.22;margin:0}
+.top{display:flex;justify-content:space-between;align-items:center;border-bottom:3px solid var(--ink);padding-bottom:4px;margin-bottom:6px}
+.top h1{font-size:18pt;margin:0}.ph{font-size:22pt;font-weight:800;white-space:nowrap}
+.strip{display:flex;justify-content:space-between;gap:12px;font-size:10.5pt;margin-bottom:8px}
+.cols{display:grid;grid-template-columns:1fr 0.7fr 1.55fr 0.85fr;gap:8px}
+.col{border:2px solid var(--line);border-radius:10px;padding:7px 9px}
+.col h2{margin:0 0 6px;font-size:13pt;padding:3px 8px;border-radius:6px;color:#fff}
+.say{background:#f3f5f7;border-radius:6px;padding:5px 7px;margin:2px 0 5px}
+.if{font-weight:700;font-size:10pt;text-transform:uppercase;letter-spacing:.04em;color:var(--grey);margin-top:4px}
+.note{font-size:9.5pt;color:var(--grey);margin:0 0 5px}
+</style></head><body>
+<!-- Fill every {{PLACEHOLDER}}. PRIOR_CONTACT_SHORT and ASSISTANT_PRIOR_CONTACT start with a verb ("replied to our email on Nov 18", "offered to help find a time"), because the page puts the name or "You" in front. Delete a row (the .if line and its .say line) if it does not apply. -->
+<div class="top"><h1>Call script: Dana Whitfield <span style="font-size:12pt;font-weight:400;color:var(--grey)">(DAY-nuh WIT-feeld) &middot; Harbor Dental Group (COO) &middot; Tue 9-11am</span></h1><div class="ph">(555) 010-0142</div></div>
+<div class="strip"><span><b>Menu:</b> press 0 for the operator, not 2 (billing)</span><span><b>Say it:</b> Brightline = BRITE-line; Priya = PREE-yuh</span><span><b>Goal:</b> a 20-minute call with Dana this week</span></div>
+
+<div class="cols">
+<div class="col"><h2 style="background:var(--blu)">1. Front desk</h2>
+<div class="say">"Hi, this is Sam Rivera. Could you put me through to Dana Whitfield, please?"</div>
+<div class="if">"Who's calling?"</div>
+<div class="say">"Sam Rivera, with Brightline."</div>
+<div class="if">"What's Brightline?" / "What's this about?"</div>
+<div class="say">"We fill last-minute cancellations for dental offices. Dana replied to our email on Nov 18, and I'm calling to set a time with her. Could you put me through?"</div>
+<div class="if">They ask "what's it about?" again</div>
+<div class="say">"Just following up on Dana's reply to our email."</div>
+<div class="if">"Dana's not available"</div>
+<div class="say">"No problem. Is Priya in? Priya offered to help find a time."</div>
+<div class="if">No assistant either</div>
+<div class="say">"When's the best time to catch Dana, or is there a direct line?"</div>
+<div class="if">You reach the wrong person</div>
+<div class="say">"Sorry, wrong extension. Could you transfer me to Dana Whitfield or her assistant?"</div>
+</div>
+
+<div class="col"><h2 style="background:var(--pur)">2. Priya</h2>
+<div class="say">"Hi Priya, it's Sam Rivera with Brightline. You offered to help find a time. Could we find 20 minutes this week? Wednesday at 10 or Thursday at 2 works for us."</div>
+<div class="if">They give a time</div>
+<div class="say">"Great. What's the best email for the invite? We'll send it today."</div>
+<p class="note">Get: day, time, email.</p>
+<div style="border:2px solid var(--red);border-radius:8px;padding:5px 7px;margin-top:10px"><b style="color:var(--red)">Never:</b> pitch the front desk; say Dana asked us to call; guess at price; argue with a second no.</div>
+<p class="note" style="margin-top:8px"><b>Background:</b> Dana replied to one email on Nov 18. Priya offered to help schedule on Nov 20. No call yet.</p>
+<p class="note"><b>After:</b> tell Claude what happened.</p>
+</div>
+
+<div class="col"><h2 style="background:var(--grn)">3. Dana</h2>
+<div class="say">"Hi Dana, it's Sam Rivera with Brightline. We fill last-minute cancellations for dental offices. You replied on Nov 18 that Mondays are your worst day for cancellations. I'm calling to find 20 minutes with you this week. Do you have two minutes now?"</div>
+<div class="if">"Yes"</div>
+<div class="say">"How do you fill a Monday cancellation today?"<br>"Roughly how many open chairs is that in a typical week?"<br>"That's exactly what we'd walk through. Could we do 20 minutes Wednesday at 10 or Thursday at 2?"</div>
+<div class="if">"Remind me who you are?"</div>
+<div class="say">"Sure. I'm Sam Rivera, I run partnerships at Brightline. We fill last-minute cancellations for dental offices. You replied to our email on Nov 18."</div>
+<div class="if">"Just email me"</div>
+<div class="say">"Happy to, we'll send it today. Could we also pencil in Wednesday at 10 or Thursday at 2, so it's on the calendar?"</div>
+<div class="if">"I'm busy"</div>
+<div class="say">"No problem. Would Wednesday at 10 or Thursday at 2 work for 20 minutes?"</div>
+<div class="if">"How much?"</div>
+<div class="say">"It depends on your number of chairs. I'll bring an exact number to the 20 minutes."</div>
+<div class="if">"Not interested"</div>
+<div class="say">"Understood. Is that because Mondays are covered now, or is it just not the right time?" Then thank her.</div>
+<p class="note">The first "no" is usually a reflex. Answer it once. If the answer is still no, let it go.</p>
+</div>
+
+<div class="col"><h2 style="background:var(--org)">4. Voicemail <span style="font-weight:400;font-size:10pt">(one only)</span></h2>
+<div class="if">Dana's voicemail</div>
+<div class="say">"Hi Dana, this is Sam Rivera with Brightline. We fill last-minute cancellations for dental offices. You replied to our email on Nov 18. I'd like 20 minutes with you this week. (555) 010-0199. Again, (555) 010-0199. Thanks, Dana."</div>
+<div class="if">Priya's voicemail</div>
+<div class="say">"Hi Priya, it's Sam Rivera with Brightline, following up about 20 minutes with Dana. (555) 010-0199. Thanks."</div>
+<div class="if">Front desk takes a message</div>
+<div class="say">"Sam Rivera, (555) 010-0199, about Dana's reply to our email."</div>
+</div>
+</div>
+</body></html>
